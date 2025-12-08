@@ -10,7 +10,19 @@ class HomeScreen extends StatelessWidget {
     final themeProvider = Provider.of<ThemeProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Home")),
+      appBar: AppBar(
+        title: const Text("Home"),
+        actions: [
+          IconButton(
+            icon: Icon(
+              themeProvider.isDarkTheme ? Icons.dark_mode : Icons.light_mode,
+            ),
+            onPressed: () {
+              themeProvider.toggleTheme();
+            },
+          ),
+        ],
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -22,13 +34,17 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            ElevatedButton(onPressed: () {}, child: const Text("Buy Now")),
+            ElevatedButton(
+              onPressed: () {},
+              child: const Text("Buy Now"),
+            ),
 
             const SizedBox(height: 30),
 
             SwitchListTile(
               title: const Text("Dark Mode"),
               value: themeProvider.isDarkTheme,
+              activeThumbColor: Theme.of(context).colorScheme.primary,
               onChanged: (value) {
                 themeProvider.toggleTheme();
               },
